@@ -1,0 +1,30 @@
+target/
+**/target/
+
+# IDE settings and local workspace state
+.vscode/
+.idea/
+nbproject/private/
+nbbuild/
+nbdist/
+*.iml
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+*.log
+tmp-upload.pdf
+cookies.txt
+
+# Datos locales publicados por el panel administrador
+backed/usuarios.txt
+backed/evidencias/*/detalles.properties

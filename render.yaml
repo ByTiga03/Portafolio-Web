@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: portafolio-bytiga
+    runtime: docker
+    plan: starter
+    healthCheckPath: /portafolio
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
