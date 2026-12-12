@@ -2,7 +2,7 @@ services:
   - type: web
     name: portafolio-bytiga
     runtime: docker
-    plan: starter
+    plan: free # Cambia a 'starter' solo si usarás plan de pago
     healthCheckPath: /portafolio
     envVars:
       - key: DB_URL
