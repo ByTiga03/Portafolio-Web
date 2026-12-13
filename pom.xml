@@ -20,7 +20,8 @@
         <jakarta.jstl.api.version>3.0.1</jakarta.jstl.api.version>
         <jakarta.jstl.impl.version>3.0.1</jakarta.jstl.impl.version>
         <mysql.connector.version>9.1.0</mysql.connector.version>
-</properties>
+        <cloudinary.version>1.36.0</cloudinary.version>
+    </properties>
 
     <dependencies>
         <!-- Jakarta Servlet / JSP API provistos por Tomcat 11 -->
@@ -48,6 +49,13 @@
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>${mysql.connector.version}</version>
+        </dependency>
+
+        <!-- SDK Cloudinary para subir imágenes y PDFs -->
+        <dependency>
+            <groupId>com.cloudinary</groupId>
+            <artifactId>cloudinary-http44</artifactId>
+            <version>${cloudinary.version}</version>
         </dependency>
     </dependencies>
 
