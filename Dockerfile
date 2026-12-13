@@ -11,4 +11,4 @@ COPY --from=build /app/target/portafolio-academico.war /usr/local/tomcat/webapps
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "sed -i 's/port=\"8005\"/port=\"-1\"/g' /usr/local/tomcat/conf/server.xml && sed -i \"s/port=\\\"8080\\\"/address=\\\"0.0.0.0\\\" port=\\\"${PORT:-10000}\\\"/g\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]git add Dockerfile render.yaml src/main/java/com/bytiga/portafolio/config/AppConfig.java
+CMD ["sh", "-c", "sed -i 's/port=\"8005\"/port=\"-1\"/g' /usr/local/tomcat/conf/server.xml && sed -i \"s/port=\\\"8080\\\"/address=\\\"0.0.0.0\\\" port=\\\"${PORT:-10000}\\\"/g\" /usr/local/tomcat/conf/server.xml && catalina.sh run"]
