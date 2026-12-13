@@ -23,7 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(urlPatterns = {"", "/portafolio"})git status
+@WebServlet(urlPatterns = {"", "/portafolio"})
 public class PortafolioServlet extends HttpServlet {
 
     @Override
