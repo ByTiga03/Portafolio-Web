@@ -322,6 +322,45 @@
                         </div>
                     </article>
                 </c:forEach>
+
+                <c:forEach items="${evidencias}" var="ev">
+                    <article class="project">
+                        <c:if test="${ev.tipoArchivo eq 'IMAGEN' and not empty ev.urlEvidencia}">
+                            <img src="<c:out value='${ev.urlEvidencia}' />"
+                                 alt="<c:out value='${ev.nombreArchivo}' />"
+                                 style="width: 100%; height: 200px; object-fit: cover; border-radius: 14px 14px 0 0;">
+                        </c:if>
+                        <div class="project-content">
+                            <span class="week-tag">Semana <c:out value="${ev.numeroSemana}" /> · <c:out value="${ev.tipoArchivo}" /></span>
+                            <h3><c:out value="${ev.nombreArchivo}" /></h3>
+
+                            <c:choose>
+                                <c:when test="${ev.tipoArchivo eq 'PDF' and not empty ev.urlEvidencia}">
+                                    <div style="margin: 0.75rem 0;">
+                                        <iframe src="<c:out value='${ev.urlEvidencia}' />"
+                                                title="<c:out value='${ev.nombreArchivo}' />"
+                                                style="width: 100%; height: 180px; border: 1px solid var(--border-subtle); border-radius: 10px;"></iframe>
+                                    </div>
+                                    <a class="evidence-link"
+                                       href="<c:out value='${ev.urlEvidencia}' />"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Abrir PDF <i class="bi bi-file-earmark-pdf"></i>
+                                    </a>
+                                </c:when>
+
+                                <c:when test="${not empty ev.urlEvidencia}">
+                                    <a class="evidence-link"
+                                       href="<c:out value='${ev.urlEvidencia}' />"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Ver evidencia <i class="bi bi-arrow-up-right"></i>
+                                    </a>
+                                </c:when>
+                            </c:choose>
+                        </div>
+                    </article>
+                </c:forEach>
             </div>
         </div>
     </section>
