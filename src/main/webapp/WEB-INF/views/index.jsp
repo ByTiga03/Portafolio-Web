@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css?v=portrait-right-medium-3">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
 <%-- Loader --%>
@@ -40,7 +40,6 @@
             </span>
             <c:choose>
                 <c:when test="${not empty sessionScope.user or not empty sessionScope.admin}">
-                    <%-- Usuario logged in --%>
                     <a class="button-secondary" href="${pageContext.request.contextPath}/perfil">
                         <i class="bi bi-person-circle"></i> Perfil
                     </a>
@@ -49,7 +48,6 @@
                     </a>
                 </c:when>
                 <c:otherwise>
-                    <%-- No logged in --%>
                     <a class="button-secondary" href="${pageContext.request.contextPath}/login">
                         <i class="bi bi-person"></i> Acceso
                     </a>
@@ -100,7 +98,7 @@
         <div class="about-grid">
             <div>
                 <p class="about-lead">Estoy convirtiendo la curiosidad por la tecnología en productos web útiles, claros y mantenibles.</p>
-                <p class="about-text">Actualmente estudio Diseño y Programación Web y profundizo en el ecosistema Java. 
+                <p class="about-text">Actualmente estudio Diseño y Programación Web y profundizo en el ecosistema Java.
                    Mi objetivo es unir pensamiento analítico, diseño de experiencias y buenas prácticas de programación para construir software que resuelva problemas reales.</p>
             </div>
             <div class="about-points">
@@ -143,7 +141,7 @@
             <c:forEach items="${skills}" var="skill">
                 <div class="skill">
                     <i class="bi bi-code-slash"></i>
-                    <span>${skill}</span>
+                    <span><c:out value="${skill}"/></span>
                 </div>
             </c:forEach>
         </div>
@@ -163,7 +161,7 @@
             <c:forEach items="${technologies}" var="technology">
                 <div class="tech">
                     <i class="bi bi-box-arrow-up-right"></i>
-                    <span>${technology}</span>
+                    <span><c:out value="${technology}"/></span>
                 </div>
             </c:forEach>
         </div>
@@ -205,24 +203,24 @@
             <p>Cada entrega captura una parte del proceso. Abre una semana para consultar sus archivos y descargarlos.</p>
         </div>
         <div class="filter-row">
-            <button class="filter active" data-filter="all">Todas (${fn:length(evidences)})</button>
-            <button class="filter" data-filter="ready">Completadas</button>
-            <button class="filter" data-filter="pending">Pendientes</button>
+            <button type="button" class="filter active" data-filter="all">Todas (${fn:length(evidences)})</button>
+            <button type="button" class="filter" data-filter="ready">Completadas</button>
+            <button type="button" class="filter" data-filter="pending">Pendientes</button>
         </div>
         <div class="evidence-grid">
             <c:forEach items="${evidences}" var="evidence">
                 <article class="evidence-card" data-status="${evidence.status() == 'Completada' ? 'ready' : 'pending'}">
                     <div class="evidence-image">
-                        <img src="${evidence.image()}" alt="Vista previa de ${evidence.title()}">
-                        <span class="week-tag">${evidence.weekLabel()}</span>
+                        <img src="${evidence.image()}" alt="Vista previa de <c:out value='${evidence.title()}'/>">
+                        <span class="week-tag"><c:out value="${evidence.weekLabel()}"/></span>
                     </div>
                     <div class="evidence-body">
                         <c:choose>
-                            <c:when test="${evidence.status() == 'Completada'}"><span class="status">${evidence.status()}</span></c:when>
-                            <c:otherwise><span class="status pending">${evidence.status()}</span></c:otherwise>
+                            <c:when test="${evidence.status() == 'Completada'}"><span class="status"><c:out value="${evidence.status()}"/></span></c:when>
+                            <c:otherwise><span class="status pending"><c:out value="${evidence.status()}"/></span></c:otherwise>
                         </c:choose>
-                        <h3>${evidence.title()}</h3>
-                        <p>${evidence.description()}</p>
+                        <h3><c:out value="${evidence.title()}"/></h3>
+                        <p><c:out value="${evidence.description()}"/></p>
                         <a class="evidence-link" href="${pageContext.request.contextPath}/evidencias/${evidence.week()}">
                             Ver evidencia <i class="bi bi-arrow-up-right"></i>
                         </a>
@@ -245,7 +243,7 @@
         </div>
         <div class="project-grid">
             <article class="project">
-                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=700&q=80" 
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=700&q=80"
                      alt="Diseño de interfaz digital">
                 <div class="project-content">
                     <span class="status pending">En construcción</span>
@@ -330,7 +328,7 @@
 </footer>
 
 <%-- Botón subir --%>
-<button class="back-top" id="back-top" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+<button type="button" class="back-top" id="back-top" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
 
 <%-- Scripts --%>
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
