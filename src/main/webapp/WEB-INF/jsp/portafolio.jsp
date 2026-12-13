@@ -124,7 +124,7 @@
                     <div class="section-label">03 / SEMANAS 1–16</div>
                     <h2>Evidencias por<br>semana.</h2>
                 </div>
-                <p>Selecciona una semana para consultar sus entregas y evidencias registradas.</p>
+                <p>Selecciona una semana y sube tus evidencias (imágenes, PDFs o enlaces).</p>
             </div>
 
             <div class="filter-row" style="margin-bottom: 1.5rem;">
@@ -161,7 +161,6 @@
             </c:if>
 
             <form class="contact-form"
-                  style="margin-bottom: 2rem;"
                   action="${pageContext.request.contextPath}/evidencias"
                   method="post"
                   enctype="multipart/form-data">
@@ -211,72 +210,6 @@
                     </button>
                 </div>
             </form>
-
-            <div class="evidence-grid">
-                <c:choose>
-                    <c:when test="${empty evidencias}">
-                        <p class="empty-state">
-                            No hay evidencias registradas para la semana <c:out value="${semanaSeleccionada}" />.
-                        </p>
-                    </c:when>
-                    <c:otherwise>
-                        <c:forEach items="${evidencias}" var="ev">
-                            <article class="evidence-card">
-                                <div class="evidence-body">
-                                    <span class="week-tag">
-                                        Semana <c:out value="${ev.numeroSemana}" /> · <c:out value="${ev.tipoArchivo}" />
-                                    </span>
-                                    <h3><c:out value="${ev.nombreArchivo}" /></h3>
-
-                                    <c:choose>
-                                        <c:when test="${ev.tipoArchivo eq 'IMAGEN' and not empty ev.urlEvidencia}">
-                                            <div style="margin: 0.85rem 0;">
-                                                <img src="<c:out value='${ev.urlEvidencia}' />"
-                                                     alt="<c:out value='${ev.nombreArchivo}' />"
-                                                     style="max-height: 220px; width: 100%; object-fit: cover; border-radius: 10px;">
-                                            </div>
-                                            <a class="evidence-link"
-                                               href="<c:out value='${ev.urlEvidencia}' />"
-                                               target="_blank"
-                                               rel="noopener noreferrer">
-                                                Ver imagen completa <i class="bi bi-arrow-up-right"></i>
-                                            </a>
-                                        </c:when>
-
-                                        <c:when test="${ev.tipoArchivo eq 'PDF' and not empty ev.urlEvidencia}">
-                                            <div style="margin: 0.85rem 0;">
-                                                <iframe src="<c:out value='${ev.urlEvidencia}' />"
-                                                        title="<c:out value='${ev.nombreArchivo}' />"
-                                                        style="width: 100%; height: 220px; border: 1px solid var(--border-subtle); border-radius: 10px;"></iframe>
-                                            </div>
-                                            <a class="evidence-link"
-                                               href="<c:out value='${ev.urlEvidencia}' />"
-                                               target="_blank"
-                                               rel="noopener noreferrer">
-                                                Abrir PDF en nueva pestaña <i class="bi bi-file-earmark-pdf"></i>
-                                            </a>
-                                        </c:when>
-
-                                        <c:otherwise>
-                                            <c:if test="${not empty ev.urlEvidencia}">
-                                                <p style="word-break: break-all; font-size: 0.85rem;">
-                                                    <c:out value="${ev.urlEvidencia}" />
-                                                </p>
-                                                <a class="evidence-link"
-                                                   href="<c:out value='${ev.urlEvidencia}' />"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer">
-                                                    Abrir enlace <i class="bi bi-box-arrow-up-right"></i>
-                                                </a>
-                                            </c:if>
-                                        </c:otherwise>
-                                    </c:choose>
-                                </div>
-                            </article>
-                        </c:forEach>
-                    </c:otherwise>
-                </c:choose>
-            </div>
         </div>
     </section>
 
